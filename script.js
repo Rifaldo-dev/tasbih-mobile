@@ -121,18 +121,28 @@ function hideLoading() {
 
 function loadPackages() {
     const container = document.getElementById('packageContainer');
+    if (!container) return;
+    
+    container.innerHTML = '';
     packages.forEach(pkg => {
         const card = document.createElement('div');
         card.className = 'col-lg-4 col-md-6';
         card.innerHTML = `
-            <div class="package-card" onclick="orderPackage('${pkg.title}')">
+            <div class="package-card">
                 <img src="${pkg.image}" alt="${pkg.title}">
                 <h3>${pkg.title}</h3>
                 <p class="price">${pkg.price}</p>
                 <ul>
                     ${pkg.features.map(feature => `<li>${feature}</li>`).join('')}
                 </ul>
-                <button class="default-btn">Pesan Sekarang</button>
+                <div class="contact-buttons">
+                    <button class="default-btn" onclick="orderPackage('${pkg.title}')">
+                        <i class="bx bxl-whatsapp"></i> WhatsApp
+                    </button>
+                    <a href="tel:+6283181222378" class="default-btn btn-phone">
+                        <i class="bx bx-phone"></i> Telepon
+                    </a>
+                </div>
             </div>
         `;
         container.appendChild(card);

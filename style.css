@@ -197,10 +197,28 @@ body {
     margin-bottom: 40px;
     transition: 0.3s;
     box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    cursor: pointer;
     max-width: 380px;
     margin: 20px auto;
     height: 100%;
+}
+
+.contact-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-phone {
+    background: #e74c3c !important;
+}
+
+.btn-phone:hover {
+    background: #c0392b !important;
+}
+
+.default-btn i {
+    margin-right: 5px;
 }
 
 .package-card img {
