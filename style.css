@@ -55,9 +55,31 @@ body {
     color: #fff;
 }
 
+.tracking-area,
+.calculator-area,
 .services-area {
     padding: 100px 0 70px;
     background: var(--light);
+}
+
+.tracking-form,
+.calculator-form {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.tracking-form input,
+.calculator-form select {
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.tracking-form button,
+.calculator-form button {
+    width: 100%;
 }
 
 .section-title {
