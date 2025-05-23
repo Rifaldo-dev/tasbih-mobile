@@ -5,7 +5,8 @@ const packages = [
         features: [
             'Pengiriman Makanan',
             'Packaging Aman',
-            'Estimasi Cepat'
+            'Estimasi Cepat',
+            'Harga mulai 5.000/km'
         ],
         price: 'Mulai 5.000/km'
     },
@@ -15,7 +16,8 @@ const packages = [
         features: [
             'Pengiriman Dokumen',
             'Aman & Terpercaya',
-            'Express Service'
+            'Express Service',
+            'Harga mulai 5.000/km'
         ],
         price: 'Mulai 5.000/km'
     },
@@ -25,7 +27,8 @@ const packages = [
         features: [
             'Antar Jemput',
             'Driver Berpengalaman',
-            'Perjalanan Nyaman'
+            'Perjalanan Nyaman',
+            'Harga mulai 5.000/km'
         ],
         price: 'Mulai 5.000/km'
     }
@@ -41,7 +44,7 @@ function orderPackage(packageName) {
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="orderForm">
+                        <form id="orderForm" onsubmit="submitOrder(event, '${packageName}')">
                             <div class="mb-3">
                                 <input type="text" class="form-control" id="nama" placeholder="Nama Lengkap" required>
                             </div>
@@ -53,6 +56,9 @@ function orderPackage(packageName) {
                             </div>
                             <div class="mb-3">
                                 <input type="text" class="form-control" id="alamatTujuan" placeholder="Alamat Tujuan" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="number" class="form-control" id="jarak" placeholder="Perkiraan Jarak (KM)" required>
                             </div>
                             <div class="mb-3">
                                 <textarea class="form-control" id="keterangan" rows="3" placeholder="Keterangan Tambahan"></textarea>
@@ -214,16 +220,31 @@ function loadServices() {
     });
 }
 
-function sendToWhatsApp(e) {
+function submitOrder(e, packageName) {
     e.preventDefault();
     const nama = document.getElementById('nama').value;
     const telepon = document.getElementById('telepon').value;
-    const layanan = document.getElementById('layanan').value;
-    const pesan = document.getElementById('pesan').value;
+    const alamatJemput = document.getElementById('alamatJemput').value;
+    const alamatTujuan = document.getElementById('alamatTujuan').value;
+    const jarak = document.getElementById('jarak').value;
+    const keterangan = document.getElementById('keterangan').value;
     
-    const text = `Halo, saya ${nama}\nTelepon: ${telepon}\nLayanan: ${layanan}\nPesan: ${pesan}`;
+    const estimasiBiaya = jarak * 5000;
+    
+    const text = `Halo, saya ingin memesan ${packageName}\n\n` +
+        `Nama: ${nama}\n` +
+        `Telepon: ${telepon}\n` +
+        `Alamat Jemput: ${alamatJemput}\n` +
+        `Alamat Tujuan: ${alamatTujuan}\n` +
+        `Jarak: ${jarak} KM\n` +
+        `Estimasi Biaya: Rp ${estimasiBiaya.toLocaleString()}\n` +
+        `Keterangan: ${keterangan}`;
+    
     const whatsappURL = `https://wa.me/6283181222378?text=${encodeURIComponent(text)}`;
     window.open(whatsappURL, '_blank');
+    
+    const modal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+    modal.hide();
 }
 
 function revealOnScroll() {
