@@ -131,8 +131,26 @@ function sendToWhatsApp(e) {
     window.open(whatsappURL, '_blank');
 }
 
+function revealOnScroll() {
+    const elements = document.querySelectorAll('.service-card, .package-card, .section-title');
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        } else {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(50px)';
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     loadPackages();
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
     // Preloader
     window.addEventListener('load', function() {
         document.querySelector('.preloader').style.display = 'none';
