@@ -34,6 +34,8 @@ const packages = [
     }
 ];
 
+// Remove unused packages
+
 function orderPackage(packageName) {
     const modalHtml = `
         <div class="modal fade" id="orderModal" tabindex="-1">
@@ -132,14 +134,14 @@ function loadPackages() {
     container.innerHTML = '';
     packages.forEach(pkg => {
         const card = document.createElement('div');
-        card.className = 'col-lg-4 col-md-6';
+        card.className = 'col-lg-4 col-md-6 mb-4';
         card.innerHTML = `
-            <div class="package-card">
+            <div class="package-card animate__animated animate__fadeIn">
                 <img src="${pkg.image}" alt="${pkg.title}" onerror="this.src='https://via.placeholder.com/400x300?text=Paket+Tidak+Tersedia'">
-                <h3>${pkg.title}</h3>
-                <p class="price">${pkg.price}</p>
-                <ul>
-                    ${pkg.features.map(feature => `<li>${feature}</li>`).join('')}
+                <h3 class="mt-4">${pkg.title}</h3>
+                <p class="price text-primary">${pkg.price}</p>
+                <ul class="list-unstyled">
+                    ${pkg.features.map(feature => `<li class="mb-2"><i class="bx bx-check text-success"></i> ${feature}</li>`).join('')}
                 </ul>
                 <div class="contact-buttons">
                     <button class="default-btn" onclick="orderPackage('${pkg.title}')">
