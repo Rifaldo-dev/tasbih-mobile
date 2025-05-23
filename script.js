@@ -159,24 +159,24 @@ function orderPackage(packageName) {
 
 const services = [
     {
-        title: 'Bidang IT',
-        description: 'Instalasi & Perbaikan Hardware',
-        icon: 'computer'
+        title: 'Pengiriman Makanan',
+        description: 'Antar makanan aman dan cepat',
+        icon: 'utensils'
     },
     {
-        title: 'Mechanical Electrical',
-        description: 'Instalasi & Service AC, Listrik',
-        icon: 'bolt'
+        title: 'Pengiriman Dokumen',
+        description: 'Kirim dokumen penting tepat waktu',
+        icon: 'file-alt'
     },
     {
-        title: 'Bidang Sipil',
-        description: 'Renovasi & Pembangunan',
-        icon: 'building'
+        title: 'Antar Jemput',
+        description: 'Layanan antar jemput penumpang',
+        icon: 'car'
     },
     {
-        title: 'Bidang Umum',
-        description: 'Cleaning & Maintenance',
-        icon: 'broom'
+        title: 'Pengiriman Barang',
+        description: 'Kirim paket & barang aman',
+        icon: 'box'
     }
 ];
 
@@ -196,16 +196,21 @@ const testimonials = [
 ];
 
 function loadServices() {
-    const serviceGrid = document.querySelector('.service-grid');
+    const container = document.getElementById('serviceContainer');
+    if (!container) return;
+    
     services.forEach(service => {
         const card = document.createElement('div');
-        card.className = 'feature-card';
+        card.className = 'col-lg-3 col-md-6';
         card.innerHTML = `
-            <i class="fas fa-${service.icon}"></i>
-            <h3>${service.title}</h3>
-            <p>${service.description}</p>
+            <div class="service-card" onclick="window.location.href='https://wa.me/6283181222378?text=Saya tertarik dengan layanan ${encodeURIComponent(service.title)}'">
+                <i class="bx bx-${service.icon}"></i>
+                <h3>${service.title}</h3>
+                <p>${service.description}</p>
+                <button class="default-btn">Pesan Sekarang</button>
+            </div>
         `;
-        serviceGrid.appendChild(card);
+        container.appendChild(card);
     });
 }
 
