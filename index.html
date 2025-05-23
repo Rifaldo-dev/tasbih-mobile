@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>TechServe</title>
+    <title>KurirKu</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
@@ -14,46 +13,31 @@
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
-    <div class="preloader">
-        <div class="loader">
-            <div class="indicator">
-                <img src="assets/logo.png" alt="TechServe">
-            </div>
-        </div>
-    </div>
-
     <header class="header-area">
         <div class="navbar-area">
             <div class="main-nav">
                 <div class="container">
                     <nav class="navbar navbar-expand-lg">
                         <a class="navbar-brand" href="/">
-                            <img src="assets/logo.png" alt="TechServe">
+                            <img src="assets/logo.png" alt="KurirKu">
                         </a>
-                        
+
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                             <span class="navbar-toggler-icon"></span>
                         </button>
-                        
+
                         <div class="collapse navbar-collapse" id="navbarNav">
                             <ul class="navbar-nav ms-auto">
                                 <li class="nav-item">
-                                    <a href="/" class="nav-link active">Beranda</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="#about" class="nav-link">Tentang Kami</a>
-                                </li>
-                                <li class="nav-item">
                                     <a href="#services" class="nav-link">Layanan</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#packages" class="nav-link">Paket</a>
                                 </li>
                                 <li class="nav-item">
                                     <a href="#contact" class="nav-link">Kontak</a>
                                 </li>
                             </ul>
-                            
-                            <div class="others-option">
-                                <a href="#" class="default-btn">Daftar Sekarang</a>
-                            </div>
                         </div>
                     </nav>
                 </div>
@@ -61,31 +45,13 @@
         </div>
     </header>
 
-    <section class="tracking-area" id="tracking">
+    <section class="welcome-area">
         <div class="container">
-            <div class="section-title text-center">
-                <h2>Lacak Pesanan Anda</h2>
-                <div class="tracking-form">
-                    <input type="text" placeholder="Masukkan Nomor Resi" class="form-control">
-                    <button class="default-btn">Lacak</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="calculator-area" id="calculator">
-        <div class="container">
-            <div class="section-title text-center">
-                <h2>Hitung Estimasi Biaya</h2>
-                <div class="calculator-form">
-                    <select class="form-control">
-                        <option>Pilih Layanan</option>
-                        <option>Service AC</option>
-                        <option>Service Komputer</option>
-                        <option>Pengiriman Regular</option>
-                    </select>
-                    <button class="default-btn">Hitung Biaya</button>
-                </div>
+            <div class="welcome-content text-center">
+                <img src="welcome.gif" alt="Welcome" class="welcome-gif">
+                <h1>Selamat Datang di KurirKu</h1>
+                <p>Solusi Terpercaya untuk Layanan Service dan Teknisi Professional</p>
+                <a href="https://wa.me/6283181222378" class="default-btn">Hubungi Kami</a>
             </div>
         </div>
     </section>
@@ -93,219 +59,40 @@
     <section class="services-area" id="services">
         <div class="container">
             <div class="section-title text-center">
-                <h2>Bidang Layanan Kurirku</h2>
+                <h2>Layanan Kami</h2>
             </div>
-            
             <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-desktop"></i>
-                        </div>
-                        <h3>Service Komputer</h3>
-                        <p>Perbaikan & Upgrade Komputer/Laptop</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-wind"></i>
-                        </div>
-                        <h3>Service AC</h3>
-                        <p>Pemasangan & Perbaikan AC</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-building-house"></i>
-                        </div>
-                        <h3>Renovasi Rumah</h3>
-                        <p>Perbaikan & Renovasi Bangunan</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-wifi"></i>
-                        </div>
-                        <h3>Instalasi Jaringan</h3>
-                        <p>Pemasangan & Setting Wifi/LAN</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-plug"></i>
-                        </div>
-                        <h3>Instalasi Listrik</h3>
-                        <p>Pemasangan & Perbaikan Listrik</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-video"></i>
-                        </div>
-                        <h3>CCTV</h3>
-                        <p>Pemasangan & Service CCTV</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-water"></i>
-                        </div>
-                        <h3>Service Pompa Air</h3>
-                        <p>Perbaikan & Pemasangan Pompa</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-package"></i>
-                        </div>
-                        <h3>Pengiriman Regular</h3>
-                        <p>Pengiriman Barang Dalam Kota</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-package"></i>
-                        </div>
-                        <h3>Pengiriman Express</h3>
-                        <p>Pengiriman Cepat Dalam Kota</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-printer"></i>
-                        </div>
-                        <h3>Service Printer</h3>
-                        <p>Perbaikan & Maintenance Printer</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-paint"></i>
-                        </div>
-                        <h3>Cat Rumah</h3>
-                        <p>Pengecatan Interior & Exterior</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-closet"></i>
-                        </div>
-                        <h3>Service Furniture</h3>
-                        <p>Perbaikan & Custom Furniture</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-server"></i>
-                        </div>
-                        <h3>Service Server</h3>
-                        <p>Instalasi & Maintenance Server</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-camera"></i>
-                        </div>
-                        <h3>Security System</h3>
-                        <p>Instalasi Sistem Keamanan</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-shield"></i>
-                        </div>
-                        <h3>Maintenance IT</h3>
-                        <p>Perawatan Berkala Sistem IT</p>
-                        <a href="https://wa.me/+6281234567890" class="read-more">Hubungi Kami</a>
-                    </div>
-                </div>
+                <!-- Service cards akan diisi oleh JavaScript -->
             </div>
         </div>
     </section>
-                
+
+    <section class="packages-area" id="packages">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Paket Layanan</h2>
+            </div>
+            <div class="row">
                 <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-wrench"></i>
-                        </div>
-                        <h3>Mechanical Electrical</h3>
-                        <p>Paket Mesin Cuci, AC, Jasa Listrik</p>
-                        <a href="#" class="read-more">Baca Selengkapnya</a>
+                    <div class="package-card">
+                        <h3>Paket Basic</h3>
+                        <ul>
+                            <li>Cuci AC Standard</li>
+                            <li>Service Komputer Basic</li>
+                            <li>Instalasi Jaringan Rumah</li>
+                        </ul>
+                        <a href="https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20Paket%20Basic" class="default-btn">Pesan Via WhatsApp</a>
                     </div>
                 </div>
-                
                 <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-building-house"></i>
-                        </div>
-                        <h3>Bidang Sipil</h3>
-                        <p>Pekerjaan Persiapan, Beton Bertulang</p>
-                        <a href="#" class="read-more">Baca Selengkapnya</a>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-spray-can"></i>
-                        </div>
-                        <h3>Bidang Umum</h3>
-                        <p>Bersih-bersih, Kuras Tandon, Sedot WC</p>
-                        <a href="#" class="read-more">Baca Selengkapnya</a>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 col-md-6">
-                    <div class="service-card">
-                        <div class="icon">
-                            <i class="bx bx-package"></i>
-                        </div>
-                        <h3>Pengiriman</h3>
-                        <p>Paket Pengiriman Regular dan Plus</p>
-                        <a href="#" class="read-more">Baca Selengkapnya</a>
+                    <div class="package-card">
+                        <h3>Paket Premium</h3>
+                        <ul>
+                            <li>Full Service AC</li>
+                            <li>Upgrade Komputer</li>
+                            <li>Setup Network Security</li>
+                        </ul>
+                        <a href="https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20Paket%20Premium" class="default-btn">Pesan Via WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -346,111 +133,20 @@
         </div>
     </section>
 
-    <section class="faq-area" id="faq">
-        <div class="container">
-            <div class="section-title text-center">
-                <h2>FAQ</h2>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="accordion" id="faqAccordion">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                    Bagaimana cara memesan layanan?
-                                </button>
-                            </h2>
-                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Anda dapat menghubungi kami melalui form kontak atau langsung via WhatsApp untuk pemesanan layanan.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                    Berapa lama estimasi pengerjaan?
-                                </button>
-                            </h2>
-                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Estimasi waktu pengerjaan tergantung pada jenis layanan dan tingkat kesulitan. Tim kami akan memberikan estimasi setelah melakukan survey.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="packages-area" id="packages">
-        <div class="container">
-            <div class="section-title text-center">
-                <h2>Paket Layanan</h2>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <div class="package-card">
-                        <h3>Paket Basic</h3>
-                        <ul>
-                            <li>Cuci AC Standard</li>
-                            <li>Service Komputer Basic</li>
-                            <li>Instalasi Jaringan Rumah</li>
-                        </ul>
-                        <a href="https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20Paket%20Basic" class="default-btn">Pesan Sekarang</a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="package-card">
-                        <h3>Paket Premium</h3>
-                        <ul>
-                            <li>Full Service AC</li>
-                            <li>Upgrade Komputer</li>
-                            <li>Setup Network Security</li>
-                        </ul>
-                        <a href="https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20Paket%20Premium" class="default-btn">Pesan Sekarang</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <footer class="footer-area">
         <div class="container">
             <div class="row">
-                <div class="col-lg-4">
-                    <div class="footer-info">
-                        <img src="assets/logo.png" alt="TechServe" class="footer-logo">
-                        <p>TechServe adalah penyedia jasa service/teknisi dan jasa pengiriman profesional.</p>
-                        <div class="social-links">
-                            <a href="#"><i class="bx bxl-facebook"></i></a>
-                            <a href="#"><i class="bx bxl-twitter"></i></a>
-                            <a href="#"><i class="bx bxl-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4">
-                    <div class="footer-contact">
-                        <h3>Kontak</h3>
-                        <p><i class="bx bx-map"></i> Jl. Raya No. 123, Surabaya</p>
-                        <p><i class="bx bx-phone"></i> +62 XXX XXX XXXX</p>
-                        <p><i class="bx bx-envelope"></i> info@techserve.com</p>
-                    </div>
+                <div class="col-lg-12 text-center">
+                    <p>&copy; 2024 KurirKu. All Rights Reserved.</p>
                 </div>
             </div>
         </div>
     </footer>
 
     <div class="whatsapp-btn">
-        <a href="https://wa.me/" target="_blank">
+        <a href="https://wa.me/6283181222378" target="_blank">
             <i class="bx bxl-whatsapp"></i>
         </a>
-    </div>
-
-    <div class="go-top">
-        <i class="bx bx-chevrons-up"></i>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
