@@ -1,3 +1,72 @@
+const packages = [
+    {
+        title: 'Paket Basic',
+        image: 'https://source.unsplash.com/400x300/?repair',
+        features: [
+            'Cuci AC Standard',
+            'Service Komputer Basic',
+            'Instalasi Jaringan Rumah'
+        ],
+        price: 'Mulai 200rb'
+    },
+    {
+        title: 'Paket Premium',
+        image: 'https://source.unsplash.com/400x300/?technician',
+        features: [
+            'Full Service AC',
+            'Upgrade Komputer',
+            'Setup Network Security'
+        ],
+        price: 'Mulai 500rb'
+    },
+    {
+        title: 'Paket Business',
+        image: 'https://source.unsplash.com/400x300/?business,tech',
+        features: [
+            'Maintenance Bulanan',
+            'Setup Jaringan Kantor',
+            'Instalasi CCTV'
+        ],
+        price: 'Mulai 1jt'
+    }
+];
+
+function showLoading() {
+    document.querySelector('.loading-overlay').style.display = 'flex';
+}
+
+function hideLoading() {
+    document.querySelector('.loading-overlay').style.display = 'none';
+}
+
+function loadPackages() {
+    const container = document.getElementById('packageContainer');
+    packages.forEach(pkg => {
+        const card = document.createElement('div');
+        card.className = 'col-lg-4 col-md-6';
+        card.innerHTML = `
+            <div class="package-card" onclick="orderPackage('${pkg.title}')">
+                <img src="${pkg.image}" alt="${pkg.title}">
+                <h3>${pkg.title}</h3>
+                <p class="price">${pkg.price}</p>
+                <ul>
+                    ${pkg.features.map(feature => `<li>${feature}</li>`).join('')}
+                </ul>
+                <button class="default-btn">Pesan Sekarang</button>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function orderPackage(packageName) {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        window.location.href = `https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20${encodeURIComponent(packageName)}`;
+    }, 1000);
+}
+
 const services = [
     {
         title: 'Bidang IT',
@@ -63,6 +132,7 @@ function sendToWhatsApp(e) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    loadPackages();
     // Preloader
     window.addEventListener('load', function() {
         document.querySelector('.preloader').style.display = 'none';
