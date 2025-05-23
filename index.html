@@ -1,72 +1,155 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechServe - Layanan Jasa Teknisi</title>
-    <link href="style.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>TechServe</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <!-- Links of CSS files -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">TechServe</div>
-            <div class="nav-links">
-                <a href="#home">Beranda</a>
-                <a href="#about">Tentang Kami</a>
-                <a href="#services">Layanan</a>
-                <a href="#contact">Kontak</a>
-                <button class="register-btn">Daftar Sekarang</button>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="indicator"> 
+                <img src="assets/logo.png" alt="TechServe">
             </div>
-            <div class="menu-btn"><i class="fas fa-bars"></i></div>
         </div>
-    </nav>
+    </div>
 
-    <section id="hero" class="hero">
+    <!-- Header Area -->
+    <header class="header-area p-relative">
+        <div class="navbar-area navbar-area-two">
+            <div class="mobile-nav">
+                <div class="container">
+                    <a href="/" class="logo">
+                        <img src="assets/logo.png" alt="TechServe">
+                    </a>
+                </div>
+            </div>
+
+            <div class="main-nav">
+                <div class="container">
+                    <nav class="navbar navbar-expand-md">
+                        <a class="navbar-brand" href="/">
+                            <img src="assets/logo.png" alt="TechServe">
+                        </a>
+                        
+                        <div class="collapse navbar-collapse mean-menu">
+                            <ul class="navbar-nav m-auto">
+                                <li class="nav-item">
+                                    <a href="/" class="nav-link active">Beranda</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#about" class="nav-link">Tentang Kami</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#services" class="nav-link">Layanan</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#contact" class="nav-link">Kontak</a>
+                                </li>
+                            </ul>
+                            
+                            <div class="others-option">
+                                <div class="get-quote">
+                                    <a href="#" class="default-btn">
+                                        <span>Daftar Sekarang</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Area -->
+    <section class="banner-area bg-1">
         <div class="container">
-            <div class="hero-content">
-                <h1>Selamat Datang di TechServe</h1>
-                <p>Layanan Penyedia Jasa Teknisi Profesional</p>
-                <a href="#services" class="cta-btn">Layanan Kami</a>
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-12">
+                    <div class="banner-content">
+                        <span class="top-title">TechServe</span>
+                        <h1>Selamat Datang di TechServe</h1>
+                        <p>Layanan Penyedia Jasa Teknisi Profesional</p>
+                        <div class="banner-btn">
+                            <a href="#about" class="default-btn">
+                                <span>Tentang Kami</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="features" class="features">
+    <!-- Feature Area -->
+    <section class="feature-area feature-area-two pt-100 pb-70">
         <div class="container">
-            <div class="feature-card">
-                <i class="fas fa-bolt"></i>
-                <h3>Tanggap</h3>
-                <p>Team profesional dengan respon cepat dalam melayani kebutuhan pelanggan</p>
-            </div>
-            <div class="feature-card">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Tangguh</h3>
-                <p>Team yang disiplin dan totalitas dalam menangani masalah pelanggan</p>
-            </div>
-            <div class="feature-card">
-                <i class="fas fa-check-circle"></i>
-                <h3>Terpercaya</h3>
-                <p>Team yang bertanggung jawab dan amanah dalam memberikan layanan</p>
+            <div class="row">
+                <div class="col-lg-4 col-sm-6">
+                    <div class="single-feature overly-one">
+                        <div class="overly-two">
+                            <div class="title">
+                                <i class="bx bx-check-shield"></i>
+                                <h3>Tanggap</h3>
+                            </div>
+                            <p>Team yang memiliki keahlian dibidangnya, professionalisme yang tinggi, serta merespon cepat dalam melayani kebutuhan pelanggan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="single-feature overly-one">
+                        <div class="overly-two">
+                            <div class="title">
+                                <i class="bx bx-bar-chart-alt-2"></i>
+                                <h3>Tangguh</h3>
+                            </div>
+                            <p>Team yang disiplin, rajin, dan totalitas dalam bekerja serta cepat dalam menangani semua masalah yang dialami oleh pelanggan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="single-feature overly-one">
+                        <div class="overly-two">
+                            <div class="title">
+                                <i class="bx bx-badge-check"></i>
+                                <h3>Terpercaya</h3>
+                            </div>
+                            <p>Team yang bertanggung jawab, amanah, fokus dalam bekerja, dan memberitahukan informasi yang benar kepada customer.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="services">
-        <div class="container">
-            <h2>Layanan Kami</h2>
-            <div class="service-grid"></div>
+    <!-- WhatsApp Button -->
+    <div class="fcontainer">
+        <div class="ficon whatsapp">
+            <span><a target="_blank" href="https://wa.me/"><i class="bx bxl-whatsapp my-float"></i></a></span>
         </div>
-    </section>
+    </div>
 
-    <section id="testimonials" class="testimonials">
-        <div class="container">
-            <h2>Testimoni Pelanggan</h2>
-            <div class="testimonial-slider"></div>
-        </div>
-    </section>
+    <!-- Go Top Button -->
+    <div class="go-top">
+        <i class="bx bx-chevrons-up"></i>
+        <i class="bx bx-chevrons-up"></i>
+    </div>
 
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
