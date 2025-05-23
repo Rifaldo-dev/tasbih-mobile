@@ -1,14 +1,94 @@
 const packages = [
     {
-        title: 'Paket Basic',
-        image: 'https://source.unsplash.com/400x300/?repair',
+        title: 'Paket Makanan',
+        image: 'https://source.unsplash.com/400x300/?food-delivery',
         features: [
-            'Cuci AC Standard',
-            'Service Komputer Basic',
-            'Instalasi Jaringan Rumah'
+            'Pengiriman Makanan',
+            'Packaging Aman',
+            'Estimasi Cepat'
         ],
-        price: 'Mulai 200rb'
+        price: 'Mulai 5.000/km'
     },
+    {
+        title: 'Paket Dokumen',
+        image: 'https://source.unsplash.com/400x300/?document',
+        features: [
+            'Pengiriman Dokumen',
+            'Aman & Terpercaya',
+            'Express Service'
+        ],
+        price: 'Mulai 5.000/km'
+    },
+    {
+        title: 'Paket Penumpang',
+        image: 'https://source.unsplash.com/400x300/?passenger',
+        features: [
+            'Antar Jemput',
+            'Driver Berpengalaman',
+            'Perjalanan Nyaman'
+        ],
+        price: 'Mulai 5.000/km'
+    }
+];
+
+function orderPackage(packageName) {
+    const modalHtml = `
+        <div class="modal fade" id="orderModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Pesan ${packageName}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="orderForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="nama" placeholder="Nama Lengkap" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" id="telepon" placeholder="Nomor Telepon" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="alamatJemput" placeholder="Alamat Penjemputan" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="alamatTujuan" placeholder="Alamat Tujuan" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" id="keterangan" rows="3" placeholder="Keterangan Tambahan"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Pesan via WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Tambahkan modal ke body jika belum ada
+    if (!document.getElementById('orderModal')) {
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    // Inisialisasi modal
+    const modal = new bootstrap.Modal(document.getElementById('orderModal'));
+    modal.show();
+
+    // Handle form submission
+    document.getElementById('orderForm').onsubmit = function(e) {
+        e.preventDefault();
+        const nama = document.getElementById('nama').value;
+        const telepon = document.getElementById('telepon').value;
+        const alamatJemput = document.getElementById('alamatJemput').value;
+        const alamatTujuan = document.getElementById('alamatTujuan').value;
+        const keterangan = document.getElementById('keterangan').value;
+
+        const text = `Halo, saya ingin memesan ${packageName}\n\nNama: ${nama}\nTelepon: ${telepon}\nAlamat Jemput: ${alamatJemput}\nAlamat Tujuan: ${alamatTujuan}\nKeterangan: ${keterangan}`;
+        
+        window.open(`https://wa.me/6283181222378?text=${encodeURIComponent(text)}`, '_blank');
+        modal.hide();
+    };
+}
     {
         title: 'Paket Premium',
         image: 'https://source.unsplash.com/400x300/?technician',

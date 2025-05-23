@@ -82,8 +82,11 @@ body {
 
 .welcome-gif {
     max-width: 100%;
+    max-height: 400px;
+    width: auto;
     height: auto;
     margin-bottom: 30px;
+    object-fit: contain;
 }
 
 .welcome-content h1 {
