@@ -312,6 +312,110 @@
         </div>
     </section>
 
+    <section class="contact-form-area" id="contact">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Hubungi Kami</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="nama" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control" id="telepon" placeholder="Nomor Telepon" required>
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-control" id="layanan" required>
+                                <option value="">Pilih Layanan</option>
+                                <option value="Service AC">Service AC</option>
+                                <option value="Service Komputer">Service Komputer</option>
+                                <option value="Renovasi">Renovasi Rumah</option>
+                                <option value="Instalasi Jaringan">Instalasi Jaringan</option>
+                                <option value="Instalasi Listrik">Instalasi Listrik</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="pesan" rows="4" placeholder="Deskripsi Kebutuhan" required></textarea>
+                        </div>
+                        <button type="submit" class="default-btn w-100">Kirim Pesan WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-area" id="faq">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>FAQ</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Bagaimana cara memesan layanan?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Anda dapat menghubungi kami melalui form kontak atau langsung via WhatsApp untuk pemesanan layanan.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Berapa lama estimasi pengerjaan?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Estimasi waktu pengerjaan tergantung pada jenis layanan dan tingkat kesulitan. Tim kami akan memberikan estimasi setelah melakukan survey.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="packages-area" id="packages">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Paket Layanan</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="package-card">
+                        <h3>Paket Basic</h3>
+                        <ul>
+                            <li>Cuci AC Standard</li>
+                            <li>Service Komputer Basic</li>
+                            <li>Instalasi Jaringan Rumah</li>
+                        </ul>
+                        <a href="https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20Paket%20Basic" class="default-btn">Pesan Sekarang</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="package-card">
+                        <h3>Paket Premium</h3>
+                        <ul>
+                            <li>Full Service AC</li>
+                            <li>Upgrade Komputer</li>
+                            <li>Setup Network Security</li>
+                        </ul>
+                        <a href="https://wa.me/6283181222378?text=Saya%20tertarik%20dengan%20Paket%20Premium" class="default-btn">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer class="footer-area">
         <div class="container">
             <div class="row">

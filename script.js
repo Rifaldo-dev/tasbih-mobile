@@ -50,6 +50,18 @@ function loadServices() {
     });
 }
 
+function sendToWhatsApp(e) {
+    e.preventDefault();
+    const nama = document.getElementById('nama').value;
+    const telepon = document.getElementById('telepon').value;
+    const layanan = document.getElementById('layanan').value;
+    const pesan = document.getElementById('pesan').value;
+    
+    const text = `Halo, saya ${nama}\nTelepon: ${telepon}\nLayanan: ${layanan}\nPesan: ${pesan}`;
+    const whatsappURL = `https://wa.me/6283181222378?text=${encodeURIComponent(text)}`;
+    window.open(whatsappURL, '_blank');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Preloader
     window.addEventListener('load', function() {
