@@ -135,7 +135,7 @@ function loadPackages() {
         card.className = 'col-lg-4 col-md-6';
         card.innerHTML = `
             <div class="package-card">
-                <img src="${pkg.image}" alt="${pkg.title}">
+                <img src="${pkg.image}" alt="${pkg.title}" onerror="this.src='https://via.placeholder.com/400x300?text=Paket+Tidak+Tersedia'">
                 <h3>${pkg.title}</h3>
                 <p class="price">${pkg.price}</p>
                 <ul>

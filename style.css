@@ -358,6 +358,33 @@ body {
     }
 }
 
+.error-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.error-page h1 {
+    font-size: 120px;
+    color: var(--primary);
+    margin: 0;
+}
+
+.error-page h2 {
+    font-size: 32px;
+    color: var(--secondary);
+    margin: 20px 0;
+}
+
+.error-page p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
 @media (max-width: 991px) {
     .navbar-collapse {
         background: #fff;
