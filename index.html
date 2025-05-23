@@ -1,68 +1,71 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechServe</title>
+    <title>TechServe - Layanan Jasa Teknisi</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <nav id="navbar">
-        <div class="logo">TechServe</div>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-            <button class="register-btn">Register Now</button>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">TechServe</div>
+            <div class="nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#about">Tentang Kami</a>
+                <a href="#services">Layanan</a>
+                <a href="#contact">Kontak</a>
+                <button class="register-btn">Daftar Sekarang</button>
+            </div>
+            <div class="menu-btn"><i class="fas fa-bars"></i></div>
         </div>
-        <div class="menu-btn"><i class="fas fa-bars"></i></div>
     </nav>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Welcome to TechServe</h1>
-            <p>Your Technical Service & Support Partner</p>
-            <button class="cta-btn">Learn More</button>
-        </div>
-        <div class="hero-image">
-            <img src="https://source.unsplash.com/random/600x400/?technician" alt="Service">
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Selamat Datang di TechServe</h1>
+                <p>Layanan Penyedia Jasa Teknisi Profesional</p>
+                <a href="#services" class="cta-btn">Layanan Kami</a>
+            </div>
         </div>
     </section>
 
     <section id="features" class="features">
-        <div class="feature-card" data-aos="fade-up">
-            <i class="fas fa-bolt"></i>
-            <h3>Fast Response</h3>
-            <p>Professional team with quick response time</p>
-        </div>
-        <div class="feature-card" data-aos="fade-up">
-            <i class="fas fa-shield-alt"></i>
-            <h3>Reliable</h3>
-            <p>Trusted service delivery and support</p>
-        </div>
-        <div class="feature-card" data-aos="fade-up">
-            <i class="fas fa-check-circle"></i>
-            <h3>Quality Service</h3>
-            <p>Expert solutions for all technical needs</p>
+        <div class="container">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Tanggap</h3>
+                <p>Team profesional dengan respon cepat dalam melayani kebutuhan pelanggan</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Tangguh</h3>
+                <p>Team yang disiplin dan totalitas dalam menangani masalah pelanggan</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>Terpercaya</h3>
+                <p>Team yang bertanggung jawab dan amanah dalam memberikan layanan</p>
+            </div>
         </div>
     </section>
 
     <section id="services" class="services">
-        <h2>Our Services</h2>
-        <div class="service-grid">
-            <!-- Service cards will be dynamically loaded via JavaScript -->
+        <div class="container">
+            <h2>Layanan Kami</h2>
+            <div class="service-grid"></div>
         </div>
     </section>
 
-    <div id="testimonials" class="testimonials">
-        <h2>Client Testimonials</h2>
-        <div class="testimonial-slider">
-            <!-- Testimonials will be dynamically loaded -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>Testimoni Pelanggan</h2>
+            <div class="testimonial-slider"></div>
         </div>
-    </div>
+    </section>
 
     <script src="script.js"></script>
 </body>
