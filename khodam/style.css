@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 2rem;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide.prev {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* Gradient Backgrounds */
+.slide[data-slide="1"] {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+}
+
+.slide[data-slide="2"] {
+  background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+}
+
+.slide[data-slide="3"] {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+}
+
+.slide[data-slide="4"] {
+  background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+}
+
+.slide[data-slide="5"] {
+  background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+}
+
+.slide[data-slide="6"] {
+  background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+}
+
+.content {
+  text-align: center;
+  max-width: 800px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+  font-weight: 700;
+}
+
+.title-large {
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+.title-medium {
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 900;
+  margin-bottom: 2rem;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  margin-bottom: 3rem;
+  opacity: 0.95;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Buttons */
+.btn-start, .btn-restart {
+  background: #fff;
+  border: none;
+  color: #000;
+  padding: 1.2rem 3.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-start:hover, .btn-restart:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Stats */
+.stats {
+  margin-top: 3rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-number {
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.stat-label {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.stats-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  font-size: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.stat-row:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(10px);
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Khodam Grid */
+.khodam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.khodam-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  padding: 1.2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.khodam-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.khodam-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 18px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.khodam-card p {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Navigation */
+.navigation {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 100;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: #fff;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dots {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #fff;
+  width: 35px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slide {
+    padding: 1.5rem 1rem;
+  }
+  
+  .title-large {
+    font-size: clamp(2.5rem, 15vw, 4rem);
+    letter-spacing: -1px;
+  }
+  
+  .title-medium {
+    font-size: clamp(2rem, 12vw, 3.5rem);
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+  
+  .description {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .btn-start, .btn-restart {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 4rem;
+  }
+  
+  .stat-label {
+    font-size: 1rem;
+  }
+  
+  .khodam-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 100%;
+  }
+  
+  .khodam-card {
+    padding: 0.8rem;
+  }
+  
+  .khodam-card img {
+    height: 120px;
+    object-fit: contain;
+  }
+  
+  .khodam-card p {
+    font-size: 0.9rem;
+  }
+  
+  .stats-list {
+    gap: 1rem;
+  }
+  
+  .stat-row {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 15px;
+  }
+  
+  .stat-value {
+    font-size: 1.2rem;
+  }
+  
+  .navigation {
+    bottom: 1.5rem;
+    gap: 1rem;
+  }
+  
+  .nav-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+  
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .dot.active {
+    width: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide {
+    padding: 1rem 0.8rem;
+  }
+  
+  .title-large {
+    font-size: clamp(2rem, 12vw, 3rem);
+  }
+  
+  .title-medium {
+    font-size: clamp(1.8rem, 10vw, 2.5rem);
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 3rem;
+  }
+  
+  .khodam-card img {
+    height: 100px;
+    object-fit: contain;
+  }
+  
+  .stat-row {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .stat-value {
+    font-size: 1.1rem;
+  }
+  
+  .navigation {
+    bottom: 1rem;
+    gap: 0.8rem;
+  }
+  
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
