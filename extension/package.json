@@ -1,0 +1,21 @@
+{
+  "name": "youtube-music-vercel",
+  "version": "1.0.0",
+  "description": "Vercel API untuk menerima data YouTube Music dan generate SVG",
+  "main": "index.js",
+  "engines": {
+    "node": "18.x"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build step required'",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  },
+  "keywords": ["youtube-music", "vercel", "svg", "now-playing"],
+  "author": "Your Name",
+  "license": "MIT"
+}

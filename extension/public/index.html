@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Music to Vercel API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .endpoint-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .endpoint-list li {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .endpoint-list code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .svg-preview {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .svg-preview img {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .refresh-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 YouTube Music API</h1>
+        
+        <div class="status-card">
+            <h2><span class="status-indicator"></span>Status API</h2>
+            <p id="status-text">Memuat status...</p>
+            <div class="stats" id="stats">
+                <!-- Stats akan dimuat via JavaScript -->
+            </div>
+        </div>
+        
+        <div class="status-card">
+            <h2>🎧 Now Playing SVG</h2>
+            <p>SVG yang menampilkan lagu yang sedang diputar:</p>
+            <div class="svg-preview">
+                <img id="svg-preview" src="/now-playing.svg" alt="Now Playing SVG" />
+                <br><br>
+                <button class="refresh-btn" onclick="refreshSVG()">🔄 Refresh SVG</button>
+            </div>
+        </div>
+        
+        <div class="status-card">
+            <h2>📡 API Endpoints</h2>
+            <ul class="endpoint-list">
+                <li>
+                    <strong>POST /api/music</strong><br>
+                    <small>Endpoint untuk menerima data lagu dari ekstensi</small><br>
+                    <code id="music-endpoint">Loading...</code>
+                </li>
+                <li>
+                    <strong>GET /now-playing.svg</strong><br>
+                    <small>Endpoint untuk mendapatkan SVG Now Playing</small><br>
+                    <code id="svg-endpoint">Loading...</code>
+                </li>
+                <li>
+                    <strong>GET /api/status</strong><br>
+                    <small>Endpoint untuk cek status API</small><br>
+                    <code id="status-endpoint">Loading...</code>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="status-card">
+            <h2>🔧 Cara Penggunaan</h2>
+            <ol style="line-height: 1.8;">
+                <li>Install ekstensi YouTube Music to Vercel di browser</li>
+                <li>Buka popup ekstensi dan masukkan URL: <code id="base-url">Loading...</code></li>
+                <li>Klik "Simpan" dan "Test" untuk memastikan koneksi</li>
+                <li>Buka YouTube Music dan play lagu</li>
+                <li>SVG akan otomatis terupdate dengan lagu yang sedang diputar</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <p>Made with ❤️ for YouTube Music lovers</p>
+            <p><small>Last updated: <span id="last-update">Loading...</span></small></p>
+        </div>
+    </div>
+
+    <script>
+        let baseUrl = window.location.origin;
+        
+        // Update base URL di semua tempat
+        function updateBaseUrl() {
+            document.getElementById('music-endpoint').textContent = baseUrl + '/api/music';
+            document.getElementById('svg-endpoint').textContent = baseUrl + '/now-playing.svg';
+            document.getElementById('status-endpoint').textContent = baseUrl + '/api/status';
+            document.getElementById('base-url').textContent = baseUrl + '/api/music';
+        }
+        
+        // Load status API
+        async function loadStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                document.getElementById('status-text').innerHTML = `
+                    <strong>✅ Online</strong><br>
+                    Uptime: ${data.uptime.formatted}<br>
+                    Version: ${data.version}
+                `;
+                
+                document.getElementById('stats').innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-value">${data.stats.totalRequests}</div>
+                        <div>Total Requests</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${data.uptime.formatted}</div>
+                        <div>Uptime</div>
+                    </div>
+                `;
+                
+                document.getElementById('last-update').textContent = new Date(data.timestamp).toLocaleString('id-ID');
+                
+            } catch (error) {
+                document.getElementById('status-text').innerHTML = '<strong>❌ Error loading status</strong>';
+                console.error('Error loading status:', error);
+            }
+        }
+        
+        // Refresh SVG
+        function refreshSVG() {
+            const img = document.getElementById('svg-preview');
+            img.src = '/now-playing.svg?' + Date.now();
+        }
+        
+        // Auto refresh SVG setiap 10 detik
+        setInterval(refreshSVG, 10000);
+        
+        // Auto refresh status setiap 30 detik
+        setInterval(loadStatus, 30000);
+        
+        // Initial load
+        updateBaseUrl();
+        loadStatus();
+    </script>
+</body>
+</html>
